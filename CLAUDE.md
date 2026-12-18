@@ -67,3 +67,7 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
   - Meta tags Open Graph (título e imagem) para o link ficar bonito no WhatsApp.
   - Favicon.
   - Domínio próprio.
+
+## Deploy (feito em 18/dez/2026)
+- No ar em https://gsb-brazil-trek.vercel.app (Vercel, projeto `gsb-brazil-trek`, conectado ao GitHub).
+- Todo push para `main` republica sozinho em ~1 min. Dá para editar pelo celular direto no github.com.
