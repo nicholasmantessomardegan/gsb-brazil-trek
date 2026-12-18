@@ -94,7 +94,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <div class="oi"><div class="wrap">
 <h2>Oi, everyone!</h2>
 <p>We're your trip leaders, and we built this guide so you can make the most of your time in Brazil. It's packed with our favorite spots and activities, so explore at your own pace.</p>
-<p>We'll be making group reservations at a few restaurants in advance and will share the details closer to the date. Need help booking something, or want us to call a place for you? Just reach out — a lot of places here work best in Portuguese. And if you have your own finds, send them our way!</p>
+<p>Need help booking something, or want us to call a place for you? Just reach out — a lot of places here work best in Portuguese. And if you have your own finds, send them our way!</p>
 <div class="sig">Daniela, Rodrigo &amp; Nicholas</div>
 </div></div>
 <div class="wrap">
@@ -167,6 +167,30 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .sheet .x{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;font-size:22px;cursor:pointer}
 .mkey{font-size:13px;color:var(--soft);margin:8px 0 0}
 </style>
+<style>
+.tintro{margin:12px 0 6px;font-size:15px}
+.tmapw{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:var(--sea);margin-top:8px;-webkit-overflow-scrolling:touch}
+.tmap{display:block;width:100%;min-width:760px;height:auto}
+.tmap .isl{fill:var(--land);stroke:light-dark(#d8c89c,#2f5a40);stroke-width:2}
+.tmap .tr{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,stroke-width .2s}
+.tmap.has .tr{opacity:.25}.tmap.has .tr.on{opacity:1;stroke-width:7}
+.tmap .bd{cursor:pointer}.tmap.has .bd{opacity:.35}.tmap.has .bd.on{opacity:1}
+.tmap .bd text{font:800 12px Poppins,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.tmap .pl{font:600 13px Inter,sans-serif;fill:light-dark(#4a4030,#d9e8dc);paint-order:stroke;stroke:light-dark(#f3ead2,#1a3a2a);stroke-width:3px}
+.tmap .sea{font:italic 600 14px Inter,sans-serif;fill:light-dark(#2f6f7c,#7fb7c4);text-anchor:middle}
+.tkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin:8px 0 0}
+.tkey i{display:inline-block;width:18px;height:5px;border-radius:3px;vertical-align:middle;margin-right:5px}
+.tpick{background:var(--card);border:2px solid var(--sun);border-radius:16px;padding:12px 14px;margin:14px 0 4px}
+.tpick b{font:700 17px Poppins,sans-serif}
+.tpick p{margin:4px 0 8px;font-size:15px}
+.tl{display:grid;gap:6px;margin:10px 0 20px}
+.tl button{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;min-height:52px}
+.tl button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tl .tb{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13px Poppins,sans-serif}
+.tl .tn{font-weight:700;font-size:15px}
+.tl .tm{font-size:13px;color:var(--soft)}
+.lnk{border:0;background:none;padding:0;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--leaf)}
+</style>
 <section class="view" id="v-map">
 <div class="fbar"><div class="wrap">
 <div class="row" id="mapF" role="group" aria-label="Show on map"></div>
@@ -178,7 +202,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
 <div class="sheet" id="sheet" aria-live="polite"></div>
 </div>
-<p class="mkey">★ = our hotel (Novotel Leme). Numbers match the lists. Drag to move, use + / − or the area buttons to zoom. Pin positions in busy streets are nudged apart — tap a pin and use Google Maps for the exact spot. Pedra Bonita, Pedra da Gávea, hang gliding and Joatinga are further west, off this map.</p>
+<p class="mkey" id="mkey">★ = our hotel (Novotel Leme). Numbers match the lists. Drag to move, use + / − or the area buttons to zoom. Pin positions in busy streets are nudged apart — tap a pin and use Google Maps for the exact spot. Pedra Bonita, Pedra da Gávea, hang gliding and Joatinga are further west, off this map.</p>
 <div id="mlist" class="list" style="margin:12px 0 20px"></div>
 </div>
 </section>
@@ -302,7 +326,7 @@ const P=[
 {c:'ig',k:'drink',t:'Bars',n:'Bar do Che',a:'Rua da Praia',h:'Live music on the sand, morning to late.',d:'Beachfront bar with live music and cocktails — the easy default for a caipirinha by the water.',r:4.4,rv:'678',pn:'Not confirmed online',rs:'Walk-in',hr:'8am–1am',q:'Bar do Che Rua da Praia Vila do Abraão Ilha Grande'},
 {c:'ig',k:'drink',t:'Festas & beach clubs',n:'Che Lagarto',a:'Praia do Abraão',h:'Hostel bar and beach club where the night starts.',d:'Lively beachfront hostel-bar with constant music — the classic pre-party spot.',r:4.1,rv:'1.6k',pn:'Entry & drinks vary by night',rs:'Check Instagram for the NYE party',q:'Che Lagarto Hostel Vila do Abraão Ilha Grande'},
 {c:'ig',k:'drink',t:'Festas & beach clubs',n:'Aquário',a:'Praia da Júlia',h:'The island\'s big party, over the water.',d:'Hostel, bar and club on a pier at Praia da Júlia, with live bands and DJs Tuesday to Sunday until late.',r:4.4,rv:'745',pn:'Entry varies — NYE tickets sell out',rs:'Buy NYE tickets early',q:'Aquário Hostel Praia da Júlia Vila do Abraão Ilha Grande'},
-{c:'ig',k:'do',t:'Trails',n:'Lopes Mendes (T10 + T11)',a:'From Abraão',h:'Jungle hike to one of Brazil\'s most beautiful beaches.',d:'About 7km of forest trail past Palmas and Pouso to Lopes Mendes: endless white sand, turquoise water, no buildings.',cost:'Free; water taxi back from Pouso R$50 cash / R$70 card (Sept 2025)',dur:'~3h one way',bk:'No — or schooner both ways',r:4.8,rv:'1.6k',tip:'Leave by 8am with water, food and cash — nothing to buy on the beach.',q:'Praia de Lopes Mendes Ilha Grande'},
+{c:'ig',k:'do',t:'Trails',n:'Lopes Mendes (T10 + T11)',a:'From Abraão',pk:NICK,h:'Jungle hike to one of Brazil\'s most beautiful beaches.',d:'About 7km of forest trail past Palmas and Pouso to Lopes Mendes: endless white sand, turquoise water, no buildings.',cost:'Free; water taxi back from Pouso R$50 cash / R$70 card (Sept 2025)',dur:'~3h one way',bk:'No — or schooner both ways',r:4.8,rv:'1.6k',tip:'Leave by 8am with water, food and cash — nothing to buy on the beach.',q:'Praia de Lopes Mendes Ilha Grande'},
 {c:'ig',k:'do',t:'Trails',n:'Cachoeira da Feiticeira',a:'From Abraão',h:'Forest trail to a 12m waterfall, then a beach.',d:'Past the old aqueduct and the Poção swimming hole to the falls, then 30 min more to Praia da Feiticeira. Water taxi back.',cost:'Free; boat extra',dur:'~1.5h to the falls',bk:'No',r:4.8,rv:'421',tip:'Slippery after rain.',q:'Cachoeira da Feiticeira Ilha Grande'},
 {c:'ig',k:'do',t:'Trails',n:'Pico do Papagaio',a:'From Abraão',h:'Sunrise from the island\'s 982m peak.',d:'The hardest classic: a steep climb to views over the whole bay. Many groups start at 2–3am for sunrise.',cost:'Guided sunrise hikes on Civitatis / Booking',dur:'7–8h round trip',bk:'Guide strongly recommended',r:4.7,rv:'91',q:'Pico do Papagaio Ilha Grande'},
 {c:'ig',k:'do',t:'Trails',n:'Aqueduto & Poção (T1)',a:'Abraão',h:'Easy history walk with a swim.',d:'A gentle loop to the 19th-century aqueduct and a natural pool — perfect recovery morning.',cost:'Free',dur:'~2.5h',bk:'No',r:4.7,rv:'1.3k',q:'Aqueduto Ilha Grande Vila do Abraão'}
@@ -363,6 +387,7 @@ function renderList(k){
  const L=base.filter(x=>(!S.sub||x.t===S.sub)&&(!S.tier||x.tier===S.tier)&&(!S.pick||x.pk)&&(!q||[x.n,x.h,x.d,x.t,x.a,x.st,x.pk].join(' ').toLowerCase().includes(q)));
  let h=`<div class="vh"><h2>${TITLE[k]}</h2><span class="n">${L.length} ${S.city==='rio'?'in Rio':'on Ilha Grande'}</span></div>`;
  if(k==='drink')h+='<div class="note">Heads-up: the best botecos are packed, loud and mostly standing-room — the crowd on the sidewalk is the point. Get a cold beer and enjoy!</div>';
+ if(k==='do'&&S.city==='ig')h+='<div class="note">Want to explore? Ilha Grande has 16 signposted trails (T1–T16), from easy beach walks to full-day treks. <button class="lnk" data-tab="map">See the trail map →</button></div>';
  if(k==='drink'&&S.city==='ig')h+='<div class="note">NYE on the island is the big night — buy party tickets early and wear white for luck.</div>';
  const types=[...new Set(L.map(x=>x.t))];
  for(const t of types){if(types.length>1)h+=`<div class="grp">${esc(t)}</div>`;h+=`<div class="list">${L.filter(x=>x.t===t).map(row).join('')}</div>`}
@@ -431,6 +456,65 @@ function renderMap(){
  drawMap();
 }
 
+/* ---------- Ilha Grande trails ---------- */
+// Official signposted trails (Parque Estadual da Ilha Grande). Distances and times are ONE WAY,
+// from Guia Melhores Destinos (checked 18 Dec 2026). Map is a simplified sketch, not for navigation.
+const IGP={abr:[-23.1365,-44.168,'Abraão'],aqu:[-23.143,-44.180,'Aqueduct'],fei:[-23.127,-44.190,'Feiticeira'],sdc:[-23.112,-44.204,'Saco do Céu'],fre:[-23.093,-44.231,'Freguesia de Santana'],ban:[-23.090,-44.258,'Bananal'],mat:[-23.100,-44.281,'Matariz'],sit:[-23.113,-44.299,'Sítio Forte'],ara:[-23.146,-44.333,'Araçatiba'],ver:[-23.151,-44.352,'Praia Vermelha'],aca:[-23.164,-44.368,'Gruta do Acaiá'],pro:[-23.183,-44.347,'Provetá'],ave:[-23.193,-44.318,'Aventureiro'],par:[-23.196,-44.252,'Parnaioca'],dri:[-23.187,-44.193,'Dois Rios'],cax:[-23.180,-44.168,'Caxadaço'],pap:[-23.153,-44.200,'Pico do Papagaio'],pal:[-23.146,-44.140,'Palmas'],pou:[-23.157,-44.132,'Pouso'],lmd:[-23.168,-44.124,'Lopes Mendes'],far:[-23.164,-44.093,'Farol dos Castelhanos']};
+const IGOUT=[[-44.130,-23.143],[-44.150,-23.141],[-44.160,-23.134],[-44.172,-23.135],[-44.185,-23.124],[-44.196,-23.117],[-44.205,-23.107],[-44.218,-23.097],[-44.232,-23.087],[-44.248,-23.082],[-44.262,-23.084],[-44.280,-23.094],[-44.296,-23.105],[-44.312,-23.118],[-44.326,-23.133],[-44.342,-23.143],[-44.360,-23.148],[-44.379,-23.161],[-44.373,-23.176],[-44.352,-23.189],[-44.330,-23.198],[-44.300,-23.205],[-44.270,-23.203],[-44.245,-23.201],[-44.215,-23.195],[-44.192,-23.193],[-44.172,-23.187],[-44.150,-23.179],[-44.128,-23.174],[-44.105,-23.172],[-44.084,-23.166],[-44.086,-23.155],[-44.110,-23.150]];
+const LV={e:['Easy','#127a43'],m:['Moderate','#d08a00'],h:['Hard','#c2412d']};
+const TRAILS=[
+ ['T1','Abraão circuit: aqueduct, Poção & ruins',['abr',[-23.146,-44.175],'aqu'],'1.8 km','1h','e'],
+ ['T2','Aqueduct → Saco do Céu (via Feiticeira)',['aqu','fei','sdc'],'5.8 km','3h','m'],
+ ['T3','Saco do Céu → Freguesia de Santana',['sdc',[-23.100,-44.218],'fre'],'4 km','2h','e'],
+ ['T4','Freguesia de Santana → Bananal',['fre','ban'],'3 km','1h30','e'],
+ ['T5','Bananal → Matariz → Sítio Forte',['ban','mat','sit'],'5 km','3h','e'],
+ ['T6','Sítio Forte → Praia Grande de Araçatiba',['sit',[-23.130,-44.318],'ara'],'6 km','3h30','m'],
+ ['T7','Araçatiba → Praia Vermelha → Gruta do Acaiá',['ara','ver','aca'],'5.3 km','3h30','m'],
+ ['T8','Araçatiba → Provetá',['ara',[-23.166,-44.342],'pro'],'4.5 km','2h30','m'],
+ ['T9','Provetá → Aventureiro (permit needed)',['pro','ave'],'3.5 km','2h30','h'],
+ ['T10','Abraão → Palmas → Pouso',['abr',[-23.142,-44.155],'pal','pou'],'6 km','3h','m'],
+ ['T11','Pouso → Lopes Mendes',['pou','lmd'],'1.1 km','50 min','e'],
+ ['T12','Pouso → Farol dos Castelhanos',['pou',[-23.160,-44.112],'far'],'6 km','3h','h'],
+ ['T13','Abraão → Pico do Papagaio (go with a guide)',['abr',[-23.146,-44.188],'pap'],'6 km','3h30','h'],
+ ['T14','Abraão → Dois Rios',['abr',[-23.160,-44.178],'dri'],'7 km','3h','m'],
+ ['T15','Dois Rios → Caxadaço',['dri','cax'],'4.2 km','2h30','h'],
+ ['T16','Dois Rios → Parnaioca',['dri',[-23.196,-44.222],'par'],'7.5 km','3h','h']];
+const IGB={w:-44.385,e:-44.075,n:-23.075,s:-23.212},TW=1000,TH=Math.round(TW*(IGB.n-IGB.s)/((IGB.e-IGB.w)*0.92));
+const txy=(la,lo)=>[(lo-IGB.w)/(IGB.e-IGB.w)*TW,(IGB.n-la)/(IGB.n-IGB.s)*TH];
+const tpt=w=>typeof w==='string'?txy(IGP[w][0],IGP[w][1]):txy(w[0],w[1]);
+function tmid(pts){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}let h=L/2;for(let i=0;i<seg.length;i++){if(h<=seg[i]){const t=h/seg[i];return[pts[i][0]+(pts[i+1][0]-pts[i][0])*t,pts[i][1]+(pts[i+1][1]-pts[i][1])*t]}h-=seg[i]}return pts[0]}
+function trailsHTML(){
+ const isl='M'+IGOUT.map(([lo,la])=>txy(la,lo).map(v=>v.toFixed(1)).join(' ')).join(' L')+'Z';
+ let tr='',bd='';
+ for(const[id,,way,,,lv]of TRAILS){const pts=way.map(tpt);const c=LV[lv][1];
+  tr+=`<path class="tr" data-t="${id}" d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')}" stroke="${c}"/>`;
+  const[mx,my]=tmid(pts);bd+=`<g class="bd" data-trail="${id}" data-t="${id}" role="button" aria-label="Trail ${id}"><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="14" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${mx.toFixed(1)}" y="${my.toFixed(1)}">${id}</text></g>`}
+ const LB={fre:[0,-9],ban:[0,-9],mat:[0,-9],sit:[0,-9],sdc:[8,-6,'start'],fei:[8,-6,'start'],ara:[0,-9],ver:[0,-9],pal:[6,-10,'start'],pou:[-8,4,'end'],far:[6,-10,'end'],aca:[-8,4,'end'],pap:[0,19],lmd:[0,19]};
+ let pl='';for(const[k,[la,lo,n]]of Object.entries(IGP)){if(k==='abr')continue;const[x,y]=txy(la,lo);const[dx,dy,an]=LB[k]||[0,19];
+  pl+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="light-dark(#4a4030,#d9e8dc)"/>`+(k==='aqu'?'':`<text class="pl" x="${(x+dx).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${an||'middle'}">${n}</text>`)}
+ const[ax,ay]=txy(IGP.abr[0],IGP.abr[1]);
+ pl+=`<path d="M${ax} ${ay-11} l3.2 7 7.6.6-5.8 5 1.8 7.4-6.8-4-6.8 4 1.8-7.4-5.8-5 7.6-.6z" fill="#ffc83d" stroke="#0e3b27" stroke-width="1.5"/><text class="pl" x="${ax+14}" y="${ay-12}" style="font-weight:800">Abraão · our pousada</text>`;
+ const nick=TRAILS.filter(t=>t[0]==='T10'||t[0]==='T11');
+ return `<div class="vh"><h2>Trails of Ilha Grande</h2><span class="n">16 signposted trails</span></div>
+<p class="tintro">There are no cars on the island — just a network of signposted forest trails (T1–T16) linking Vila do Abraão to empty beaches, waterfalls and ruins. Most people hike out and take a water taxi back. Tap a trail number to highlight it.</p>
+<div class="tpick"><span class="pkb">${NICK}</span><br><b>Abraão → Lopes Mendes (T10 + T11)</b><p>The classic: about 7 km through the forest, past Palmas and Pouso, to one of Brazil's most beautiful beaches. Roughly 3–4h one way. Hike there, swim, then grab a water taxi back from Pouso.</p><button class="lnk" data-trail="T10+T11">Show it on the map</button></div>
+<div class="tmapw" id="tmapw"><svg class="tmap" id="tmap" viewBox="0 0 ${TW} ${TH}" role="img" aria-label="Simplified map of Ilha Grande's trails T1 to T16"><path class="isl" d="${isl}"/><text class="sea" x="${TW*.62}" y="32">Baía da Ilha Grande</text><text class="sea" x="${TW*.5}" y="${TH-10}">Atlantic Ocean</text>${tr}${pl}${bd}</svg></div>
+<div class="tkey">${Object.values(LV).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>★ our pousada · simplified sketch, not for navigation · swipe sideways on the map</span></div>
+<div class="tl">${TRAILS.map(([id,n,,km,t,lv])=>`<button data-trail="${id}" aria-pressed="false"><span class="tb" style="background:${LV[lv][1]}">${id}</span><span class="tn">${esc(n)}</span><span class="tm">${km} · ${t} one way · ${LV[lv][0]}${id==='T10'||id==='T11'?' · ★ Nicholas\'s pick':''}</span></button>`).join('')}</div>
+<div class="note">Times are one way. Start early, bring water, snacks, cash and repellent, wear proper shoes, and tell someone your route — phone signal is patchy. Aventureiro needs a permit from the tourist office; for Pico do Papagaio go with a licensed guide.</div>`;
+}
+function showTrail(id,init){
+ S.trail=id||'';const ids=S.trail?S.trail.split('+'):[];const m=$('tmap');if(!m)return;
+ m.classList.toggle('has',ids.length>0);
+ m.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('on',ids.includes(e.dataset.t)));
+ document.querySelectorAll('.tl button').forEach(b=>b.setAttribute('aria-pressed',ids.includes(b.dataset.trail)));
+ const w=$('tmapw');const bs=ids.map(i=>m.querySelector(`.bd[data-t="${i}"] circle`)).filter(Boolean);
+ const sc=m.getBoundingClientRect().width/TW;
+ const cx=bs.length?bs.reduce((a,c)=>a+ +c.getAttribute('cx'),0)/bs.length:txy(IGP.abr[0],IGP.abr[1])[0]+90;
+ w.scrollTo({left:Math.max(0,cx*sc-w.clientWidth/2),behavior:init?'auto':'smooth'});
+ if(!init&&ids.length){const r=w.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-80)w.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+
 /* ---------- shell ---------- */
 function render(){
  save();
@@ -440,8 +524,8 @@ function render(){
  if(S.tab==='home'){$('v-home').classList.add('on')}
  else if(S.tab==='map'){
   $('v-map').classList.add('on');
-  if(S.city==='ig'){$('mapbox').style.display='none';$('mapF').innerHTML='';$('areas').innerHTML='';$('mlist').innerHTML='<p class="note">The map covers Rio\'s Zona Sul. On Ilha Grande everything in Vila do Abraão is a short walk — tap "Open in Google Maps" on any card.</p>';}
-  else{$('mapbox').style.display='';renderMap();if(!S.viewed){S.viewed=1;zoneView(ZONES[1][1])}}
+  if(S.city==='ig'){$('mapbox').style.display='none';$('mapF').innerHTML='';$('areas').innerHTML='';$('mkey').style.display='none';$('mlist').innerHTML=trailsHTML();showTrail(S.trail,true);}
+  else{$('mapbox').style.display='';$('mkey').style.display='';renderMap();if(!S.viewed){S.viewed=1;zoneView(ZONES[1][1])}}
  }
  else if(S.tab==='more'&&S.more==='info'){$('v-list').classList.add('on');$('list').innerHTML='';renderList('shop');$('list').innerHTML='';$('v-info').classList.add('on');$('q').style.display='none'}
  else{$('v-list').classList.add('on');$('q').style.display='';renderList(S.tab==='more'?S.more:S.tab)}
@@ -451,8 +535,9 @@ function render(){
 $('food').innerHTML=FOOD.map(f=>`<div class="fd"><small>${esc(f[0])}</small><b>${esc(f[1])}</b><div>${esc(f[2])}</div></div>`).join('');
 
 document.addEventListener('click',e=>{
- const t=e.target.closest('button,[data-id],[data-hotel]');if(!t)return;
+ const t=e.target.closest('button,[data-id],[data-hotel],[data-trail]');if(!t)return;
  const d=t.dataset;
+ if(d.trail){showTrail(S.trail===d.trail?'':d.trail);return}
  if(d.city){S.city=d.city;S.sub='';S.tier='';S.pick=false;sheet(null);render();return}
  if(d.tab){S.tab=d.tab;S.sub='';S.tier='';S.pick=false;S.q='';$('q').value='';render();scrollTo(0,0);return}
  if(d.more){S.more=d.more;S.sub='';S.tier='';S.pick=false;render();return}

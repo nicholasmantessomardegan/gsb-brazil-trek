@@ -71,3 +71,8 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
 ## Deploy (feito em 18/dez/2026)
 - No ar em https://gsb-brazil-trek.vercel.app (Vercel, projeto `gsb-brazil-trek`, conectado ao GitHub).
 - Todo push para `main` republica sozinho em ~1 min. Dá para editar pelo celular direto no github.com.
+
+## Trilhas de Ilha Grande (aba Map, cidade Ilha Grande)
+- Dados em `TRAILS` (T1–T16): distância e tempo SÓ DE IDA, do Guia Melhores Destinos (checado 18/dez/2026). Nível: fácil/médio/difícil; T13 (Papagaio) "perigosa" → Hard + guia.
+- Mapa é um esboço SVG próprio (`IGP` = lugares, `IGOUT` = contorno), não para navegação. Não usar a imagem do Instagram @ilhagrandeacontece (direitos dela).
+- Nicholas's pick: Abraão → Lopes Mendes (T10 + T11).
