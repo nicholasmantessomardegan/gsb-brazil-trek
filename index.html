@@ -481,7 +481,7 @@ function drawMap(){
    L.marker(ll,{icon:L.divIcon({className:'lpin',html:`<span class="${on?'on':''}" style="background:${COL[x.k]}">${x.id}</span>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:on?4000:0,title:`${x.id}. ${x.n}`}).on('click',()=>{S.sel=x.id;drawMap();sheet(x)}).addTo(LAYER)}
  if(ME)ME.addTo(LAYER);
 }
-function zoneView(z){if(!lmap())return;if(!z){const pts=[HOTEL,...P.filter(x=>x.id&&S.mf[x.k]).flatMap(x=>x.loc?x.loc.map(l=>l.ll).filter(inBB):[x.ll])];LM.fitBounds(pts,{padding:[24,24]})}else if(z.length===4)LM.fitBounds([[z[0],z[1]],[z[2],z[3]]],{padding:[6,6]});else LM.setView([z[0],z[1]],z[2])}
+function zoneView(z){if(!lmap())return;if(!z){const pts=[HOTEL,...P.filter(x=>x.id&&S.mf[x.k]).flatMap(x=>x.loc?x.loc.map(l=>l.ll).filter(inBB):[x.ll])];LM.fitBounds(pts,{paddingTopLeft:[20,20],paddingBottomRight:[64,20]})}else if(z.length===4)LM.fitBounds([[z[0],z[1]],[z[2],z[3]]],{paddingTopLeft:[8,8],paddingBottomRight:[60,8]});else LM.setView([z[0],z[1]],z[2])}
 function locate(){
  if(!navigator.geolocation){alert('Location is not available on this device.');return}
  $('zme').classList.add('busy');
