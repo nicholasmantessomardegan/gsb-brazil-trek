@@ -142,6 +142,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer}
 .btn.p{background:var(--forest);color:#fff}.btn.s{background:var(--chip)}
+.btn.ig{background:linear-gradient(45deg,#f9a03f,#e1306c 45%,#833ab4);color:#fff;gap:7px}.btn.ig svg{width:18px;height:18px}
+.igi{display:inline-flex;align-items:center;color:#e1306c}.igi svg{width:15px;height:15px}
 .empty{padding:40px 0;text-align:center;color:var(--soft)}
 .it>button{position:relative;grid-template-columns:auto minmax(0,1fr) auto auto}
 .ln,.hk{grid-column:2/5}
@@ -287,7 +289,7 @@ const NICK='Nicholas\'s pick';
    rs reserve, hr hours, cost/dur/bk activities, tip, pk pick, ll [lat,lng], q maps query */
 const PH={"arpoador":["uwe kempa","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Sunset_at_Arpoador2.jpg"],"hang":["Jordan Fischer","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Hang_gliding_Brasil.jpg"],"boat":["Udo Schmidt","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Brasilien_1992_(3973774073).jpg"],"selaron":["Donatas Dabravolskas","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Escadaria_Selar%C3%B3n_-_Rio_de_Janeiro_-_20240417062601.jpg"],"amanha":["Balou46","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:BR-rio-museu-manana.2.jpg"],"aqueduto":["MBelu","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Aqueduto,_Ilha_Grande.jpg"]};
 const P=[
-{c:'rio',k:'eat',t:'Steak & churrasco',n:'Fogo de Chão',a:'Botafogo',st:'All-you-can-eat (rodízio)',h:'The original rodízio, with Sugarloaf in the window.',d:'Flip your card to green and the cuts keep coming until you surrender. The Botafogo house sits right on the bay — book a late lunch or a sunset table.',r:4.8,rv:'39k',p:[230,300],est:1,rs:'Recommended (book on the website)',hr:'Mon–Sat 12–11:30pm, Sun 12–10:30pm',tip:'Skip the bread and salad bar at first — go straight for picanha and fraldinha.',ll:[-22.9488,-43.1803],q:'Fogo de Chão Botafogo Rio de Janeiro'},
+{c:'rio',k:'eat',t:'Steak & churrasco',n:'Fogo de Chão',ig:'fogodechaobr',a:'Botafogo',st:'All-you-can-eat (rodízio)',h:'The original rodízio, with Sugarloaf in the window.',d:'Flip your card to green and the cuts keep coming until you surrender. The Botafogo house sits right on the bay — book a late lunch or a sunset table.',r:4.8,rv:'39k',p:[230,300],est:1,rs:'Recommended (book on the website)',hr:'Mon–Sat 12–11:30pm, Sun 12–10:30pm',tip:'Skip the bread and salad bar at first — go straight for picanha and fraldinha.',ll:[-22.9488,-43.1803],q:'Fogo de Chão Botafogo Rio de Janeiro'},
 {c:'rio',k:'eat',t:'Steak & churrasco',n:'Assador Rio\'s',a:'Aterro do Flamengo',st:'All-you-can-eat (rodízio)',h:'Premium rodízio with the best bay view in town.',d:'A glass dining room on the Aterro looking straight at Sugarloaf. Same founder as Fogo de Chão, more premium cuts (tomahawk, prime rib) — go for a long lunch.',r:4.6,rv:'7.6k',p:[220,300],est:1,rs:'Recommended, especially for groups',hr:'Daily from noon (shorter Sun & holidays)',tip:'Ask for a table by the glass.',ll:[-22.9368,-43.1695],q:'Assador Rio\'s Aterro do Flamengo Rio de Janeiro'},
 {c:'rio',k:'eat',t:'Steak & churrasco',n:'Majórica',a:'Flamengo',st:'À la carte',h:'Old-school carioca steakhouse since the 1960s.',d:'No rodízio: you order a cut and share it, Brazilian style. Charcoal picanha and the famous puffed batata soufflé — very local, zero tourist gloss.',r:4.5,rv:'4.1k',p:[150,230],est:1,rs:'Walk-in; lines on weekends',hr:'Daily 12–11pm',tip:'One picanha feeds two; add batata soufflé and farofa de ovo.',ll:[-22.9336,-43.1764],q:'Majórica Flamengo Rio de Janeiro'},
 {c:'rio',k:'eat',t:'Steak & churrasco',n:'Malta Beef Club',a:'Leblon',st:'À la carte',h:'Serious beef for the table, from a family of butchers.',d:'Michelin-listed spot built for sharing big cuts and sides. Denver steak and prime rib are the sweet spot; A5 wagyu if someone\'s celebrating.',r:4.6,rv:'1k',p:[200,300],est:1,rs:'Recommended — waits get long',hr:'Daily 12–11pm (Sun shorter)',tip:'Second house in Lagoa (R. Saturnino de Brito 84) if Leblon is full.',pk:NICK,ll:[-22.9850,-43.2196],q:'Malta Beef Club Leblon Rio de Janeiro'},
@@ -400,6 +402,7 @@ function row(x){
  bits.push(`<span>${esc(x.a)}</span>`);
  if(x.r)bits.push(`<span class="rt">★ ${x.r.toFixed(1)} <small>(${esc(x.rv)})</small></span>`);
  const pl=priceLine(x);if(pl&&x.k!=='do'&&x.k!=='well')bits.push(`<span>${esc(pl)}</span>`);
+ if(x.ig)bits.push(`<span class="igi" title="On Instagram">${IGSVG}</span>`);
  if(x.pk)bits.push(`<span class="pkb">${esc(x.pk)}</span>`);
  const meta=[];
  if(x.r&&!x.loc)meta.push(['Google',`${x.r.toFixed(1)}★ (${esc(x.rv)})`]);
@@ -414,8 +417,9 @@ function row(x){
  const locs=x.loc?`<div class="locs"><b>Locations</b>${x.loc.map(l=>`<div class="lc"><div><span class="la">${esc(l.a)}</span>${l.ad?` · ${esc(l.ad)}`:''}${l.r?`<span class="lr"> · Google ${l.r.toFixed(1)}★ (${esc(l.rv)})</span>`:''}</div><a href="${maps(l.q)}" target="_blank" rel="noopener">Open in Google Maps</a></div>`).join('')}</div>`:'';
  return `<div class="it${S.open[key]?' open':''}" data-n="${esc(key)}"><button aria-expanded="${!!S.open[key]}">${ph}${n}<span class="nm">${esc(x.n)}</span><span class="tier">${x.tier||''}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ln">${bits.join('')}</span><span class="hk">${esc(x.h)}</span></button>
 <div class="det"><p>${esc(x.d)}</p>${x.warn?`<div class="warn"><b>Heads-up:</b> ${esc(x.warn)}</div>`:''}<dl class="meta">${meta.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${locs}${x.tip?`<div class="tip"><b>Tip:</b> ${esc(x.tip)}</div>`:''}
-<div class="acts">${x.q&&!x.loc?`<a class="btn p" href="${maps(x.q)}" target="_blank" rel="noopener">Open in Google Maps</a>`:''}${x.id?`<button class="btn s" data-show="${x.id}">Show on our map</button>`:''}</div>${cr}</div></div>`;
+<div class="acts">${x.ig?`<a class="btn ig" href="https://www.instagram.com/${x.ig}/" target="_blank" rel="noopener">${IGSVG}Instagram</a>`:''}${x.q&&!x.loc?`<a class="btn p" href="${maps(x.q)}" target="_blank" rel="noopener">Open in Google Maps</a>`:''}${x.id?`<button class="btn s" data-show="${x.id}">Show on our map</button>`:''}</div>${cr}</div></div>`;
 }
+const IGSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 const RIOONLY={shop:1,well:1};
 function pool(k){return P.filter(x=>(RIOONLY[k]?x.c==='rio':x.c===S.city)&&x.k===k)}
 function renderList(k){
