@@ -83,4 +83,4 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
   - Horário do A&F no shopping.
   - Pins aproximados: Jappa 920, Tapí 470.
 - **Bodytech:** Copacabana 446 e 1144, confirmados no Google Maps em 19/dez. O Balada Mix Ipanema saiu porque não deu para confirmar.
-- **Instagram:** campo `ig:'usuario'` (sem @). Mostra o logo do Instagram na linha do card fechado e um botão "Instagram" ao abrir. Também aceita um link completo (o Mee usa a página "popular", não um perfil). Todos os restaurantes do Rio têm. Bares: todos menos Baixo Gávea. Passeios: só Pedra Bonita (reel).
+- **Instagram:** campo `ig:'usuario'` (sem @). Mostra o logo do Instagram na linha do card fechado e um botão "Instagram" ao abrir. Também aceita um link completo (o Mee usa a página "popular", não um perfil). Todos os restaurantes do Rio têm. Bares: todos menos Baixo Gávea. Passeios do Rio: 12 com reel; faltam Boat on Guanabara Bay, Santa Teresa, Museu do Amanhã, Jardim Botânico e Shopping Leblon.
