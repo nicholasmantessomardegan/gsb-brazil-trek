@@ -32,7 +32,7 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
   - No modo escuro, os tiles recebem um filtro CSS de inversão.
   - Pins numerados são divIcons coloridos por categoria. Lojas com várias unidades têm um pin por unidade, todos com o mesmo número.
   - Tem botões +/−, ◎ (localização do celular; só funciona em https) e atalhos de bairro (`ZONES`: [lat,lng,zoom] ou [s,w,n,e] para enquadrar).
-  - A numeração ainda usa a caixa `BB`: lugares fora dela, sem `ll`, não têm pin.
+  - A numeração usa a caixa `BB` (até São Conrado). Ficam sem pin só os lugares sem `ll`: Joatinga, Uber Moto e Salões. O passeio de barco na Baía de Guanabara foi removido em 19/dez.
   - Para testar localmente: preview "site" em ../.claude/launch.json (servidor Node simples na porta 5173). Abrir o index.html direto do disco não carrega o Leaflet no painel.
 - **Dados:** todos no array `P` dentro do `<script>`.
   - Campos: `c` (rio|ig), `k` (eat|drink|do|shop|well), `t` tipo, `n` nome, `a` área, `st` estilo (À la carte / All-you-can-eat (rodízio)), `h` hook, `d` descrição, `r`/`rv` rating/reviews, `p` [min,max] em R$, `est` (preço estimado), `pn` nota de preço, `rs` reserva, `hr` horário, `cost`/`dur`/`bk` (atividades), `tip`, `pk` (leader's pick), `ll` [lat,lng], `q` (query do Google Maps).
@@ -83,4 +83,4 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
   - Horário do A&F no shopping.
   - Pins aproximados: Jappa 920, Tapí 470.
 - **Bodytech:** Copacabana 446 e 1144, confirmados no Google Maps em 19/dez. O Balada Mix Ipanema saiu porque não deu para confirmar.
-- **Instagram:** campo `ig:'usuario'` (sem @). Mostra o logo do Instagram na linha do card fechado e um botão "Instagram" ao abrir. Também aceita um link completo (o Mee usa a página "popular", não um perfil). Todos os restaurantes do Rio têm. Bares: todos menos Baixo Gávea. Passeios do Rio: 12 com reel; faltam Boat on Guanabara Bay, Santa Teresa, Museu do Amanhã, Jardim Botânico e Shopping Leblon.
+- **Instagram:** campo `ig:'usuario'` (sem @). Mostra o logo do Instagram na linha do card fechado e um botão "Instagram" ao abrir. Também aceita um link completo (o Mee usa a página "popular", não um perfil). Todos os restaurantes do Rio têm. Bares: todos menos Baixo Gávea. Passeios do Rio: 12 com reel; faltam Santa Teresa, Museu do Amanhã, Jardim Botânico e Shopping Leblon.
