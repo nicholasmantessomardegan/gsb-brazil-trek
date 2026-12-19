@@ -17,6 +17,8 @@
 <meta property="og:description" content="Rio de Janeiro + Ilha Grande · Dec 26 – Jan 2. Where to eat, drink and what to do, with leaders' picks and a map.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e3b27'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' font-family='Arial' font-weight='800' fill='%23ffc83d'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script src="vendor/leaflet/leaflet.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
@@ -178,7 +180,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 <style>
 .mapbox{position:relative;background:var(--sea);border-radius:16px;overflow:hidden;border:1px solid var(--line);touch-action:none;height:min(68vh,720px);margin-top:10px}
-#map{width:100%;height:100%;display:block;cursor:grab}
+#map{width:100%;height:100%;position:relative;z-index:0;background:var(--sea);font-family:Inter,sans-serif}
+.zoom,.sheet{z-index:1000}
+.lpin span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font:800 12px Poppins,sans-serif;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);transition:transform .15s}
+.lpin span.on{transform:scale(1.3);border-color:var(--sun);border-width:3px}
+.lpin span.ht{width:34px;height:34px;background:var(--sun);color:#0b2318;border-color:#0b2318;font-size:18px}
+#map[data-z=far] .lpin span:not(.ht){transform:scale(.72)}#map[data-z=far] .lpin span.on{transform:scale(1.1)}
+.zoom button.busy{opacity:.5}
+.leaflet-control-attribution{font-size:10px}
+@media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}}
 .pin{cursor:pointer}
 .pin text{font:800 11px Poppins,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .lbl{font:600 calc(13px * var(--s,1)) Inter,sans-serif;fill:light-dark(#6b5d3e,#9fbfa9);text-anchor:middle;pointer-events:none;letter-spacing:.02em}
@@ -222,11 +232,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <div class="wrap">
 <div class="areas" id="areas"></div>
 <div class="mapbox" id="mapbox">
-<svg id="map" role="img" aria-label="Map of Rio de Janeiro's Zona Sul with numbered places"></svg>
-<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+<div id="map" role="region" aria-label="Map of Rio de Janeiro with numbered places"></div>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zme" aria-label="Show where I am" title="Where am I?"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#1a73e8"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2"/></svg></button></div>
 <div class="sheet" id="sheet" aria-live="polite"></div>
 </div>
-<p class="mkey" id="mkey">★ = our hotel (Novotel Leme). Numbers match the lists. Drag to move, use + / − or the area buttons to zoom. Pin positions in busy streets are nudged apart — tap a pin and use Google Maps for the exact spot. Pedra Bonita, Pedra da Gávea, hang gliding and Joatinga are further west, off this map.</p>
+<p class="mkey" id="mkey">★ = our hotel (Novotel Leme). Numbers match the lists. Pinch or use + / − to zoom, and tap the target button to see where you are. Tap a pin for details and directions. Pedra Bonita, Pedra da Gávea, hang gliding and Joatinga are further west and have no pin.</p>
 <div id="mlist" class="list" style="margin:12px 0 20px"></div>
 </div>
 </section>
@@ -447,52 +457,38 @@ function renderList(k){
  $('list').innerHTML=L.length?h:h+'<p class="empty">Nothing matches — try clearing a filter.</p>';
 }
 
-/* ---------- map ---------- */
-const COAST_S=[[-22.9905,-43.2455],[-22.9893,-43.2405],[-22.9880,-43.2330],[-22.9875,-43.2230],[-22.9874,-43.2155],[-22.9872,-43.2060],[-22.9878,-43.1990],[-22.9895,-43.1945],[-22.9915,-43.1912],[-22.9890,-43.1880],[-22.9862,-43.1876],[-22.9820,-43.1880],[-22.9770,-43.1850],[-22.9720,-43.1810],[-22.9680,-43.1760],[-22.9655,-43.1715],[-22.9637,-43.1680],[-22.9630,-43.1645],[-22.9610,-43.1610],[-22.9575,-43.1610],[-22.9560,-43.1640],[-22.9548,-43.1615],[-22.9535,-43.1550]];
-const COAST_B=[[-22.9465,-43.1550],[-22.9452,-43.1580],[-22.9432,-43.1600],[-22.9430,-43.1630],[-22.9452,-43.1660],[-22.9440,-43.1700],[-22.9470,-43.1740],[-22.9495,-43.1785],[-22.9470,-43.1820],[-22.9420,-43.1810],[-22.9385,-43.1770],[-22.9360,-43.1730],[-22.9310,-43.1700],[-22.9250,-43.1690],[-22.9215,-43.1680],[-22.9185,-43.1725],[-22.9140,-43.1690],[-22.9120,-43.1630],[-22.9070,-43.1590],[-22.9020,-43.1680],[-22.8975,-43.1735],[-22.8935,-43.1770],[-22.8900,-43.1800]];
-const LAGOA=[[-22.9612,-43.2090],[-22.9628,-43.2030],[-22.9665,-43.1998],[-22.9718,-43.1990],[-22.9768,-43.2005],[-22.9800,-43.2055],[-22.9808,-43.2110],[-22.9795,-43.2165],[-22.9760,-43.2200],[-22.9712,-43.2205],[-22.9668,-43.2180],[-22.9628,-43.2140]];
-const HILLS=[['Corcovado',-22.9519,-43.2105,70,48],['Sugarloaf',-22.9490,-43.1565,24,18],['Dois Irmãos',-22.9905,-43.2420,40,22],['Cantagalo',-22.9790,-43.1975,22,14],['Babilônia',-22.9585,-43.1700,30,16],['Santa Marta',-22.9470,-43.1950,28,16],['Tijuca Forest',-22.9580,-43.2350,70,60]];
-const AREAS=[['Leme',-22.9660,-43.1650],['Copacabana',-22.9740,-43.1885],['Ipanema',-22.9830,-43.2025],['Leblon',-22.9815,-43.2265],['Lagoa',-22.9625,-43.2010],['Gávea',-22.9720,-43.2355],['Jardim Botânico',-22.9615,-43.2215],['Botafogo',-22.9520,-43.1900],['Urca',-22.9490,-43.1640],['Flamengo',-22.9330,-43.1790],['Santa Teresa',-22.9235,-43.1945],['Centro',-22.9050,-43.1820],['Humaitá',-22.9560,-43.2000]];
+/* ---------- map: real street map (Leaflet + CARTO/OpenStreetMap tiles) ---------- */
 const HOTEL=[-22.9621,-43.1686];
-const pts=a=>a.map(p=>xy(p).map(v=>v.toFixed(1)).join(',')).join(' ');
 const COL={eat:'#0e3b27',drink:'#8a2e4c',do:'#0f6f86',shop:'#9a6412',well:'#5a4b8a'};
-let VB={x:0,y:0,w:W,h:H};
-const ZONES=[['All',null],['Zona Sul',[-22.9655,-43.1975,.9]],['Leblon',[-22.9845,-43.2240,.22]],['Ipanema',[-22.9845,-43.2060,.24]],['Copacabana & Leme',[-22.9700,-43.1810,.34]],['Lagoa & JB',[-22.9700,-43.2170,.32]],['Botafogo & Urca',[-22.9430,-43.1720,.34]],['Centro & Sta Teresa',[-22.9120,-43.1780,.36]]];
-function drawBase(){
- const s=[...COAST_S,[BB.s-.01,BB.e+.01],[BB.s-.01,BB.w-.01],[COAST_S[0][0],BB.w-.01]];
- const b=[...COAST_B,[BB.n+.01,COAST_B.at(-1)[1]],[BB.n+.01,BB.e+.01],[COAST_B[0][0],BB.e+.01]];
- let g=`<rect x="-900" y="-900" width="${W+1800}" height="${H+1800}" fill="var(--sea)"/><rect x="-900" y="-900" width="${W+900}" height="${H+900}" fill="var(--land)"/>`;
- g+=HILLS.map(([n,la,lo,rx,ry])=>{const[x,y]=xy([la,lo]);return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="var(--hill)"/><text class="hl" x="${x}" y="${y+4}">${n}</text>`}).join('');
- g+=`<polygon points="${pts(s)}" fill="var(--sea)"/><polygon points="${pts(b)}" fill="var(--sea)"/><polygon points="${pts(LAGOA)}" fill="var(--sea)"/>`;
- const[c1x,c1y]=xy([-22.9800,-43.2152]),[c2x,c2y]=xy([-22.9874,-43.2152]);g+=`<line x1="${c1x}" y1="${c1y}" x2="${c2x}" y2="${c2y}" stroke="var(--sea)" stroke-width="5"/>`;
- g+=`<path d="${'M'+pts(COAST_S.slice(2,17)).split(' ').join(' L')}" fill="none" stroke="#f2dcae" stroke-width="7" stroke-linecap="round" opacity=".9"/>`;
- g+=AREAS.map(([n,la,lo])=>{const[x,y]=xy([la,lo]);return `<text class="lbl" x="${x}" y="${y}">${n}</text>`}).join('');
- const[ox,oy]=xy([-22.9930,-43.2050]);g+=`<text class="lbl" x="${ox}" y="${oy}" style="font-style:italic">Atlantic Ocean</text>`;
- const[gx,gy]=xy([-22.9300,-43.1620]);g+=`<text class="lbl" x="${gx}" y="${gy}" style="font-style:italic">Guanabara Bay</text>`;
- return g;
+const ZONES=[['All',null],['Zona Sul',[-22.9905,-43.2320,-22.9560,-43.1640]],['Leblon',[-22.9840,-43.2230,15]],['Ipanema',[-22.9845,-43.2050,15]],['Copacabana & Leme',[-22.9700,-43.1830,14]],['Lagoa & JB',[-22.9700,-43.2150,14]],['Botafogo & Urca',[-22.9480,-43.1750,14]],['Centro & Sta Teresa',[-22.9120,-43.1820,14]]];
+let LM=null,LAYER=null,ME=null;
+function lmap(){
+ if(LM)return LM;
+ if(!window.L){$('map').innerHTML='<p class="empty">The map needs an internet connection.</p>';return null}
+ LM=L.map('map',{zoomControl:false,zoomSnap:.25,zoomDelta:1,minZoom:11,maxZoom:18,maxBounds:[[-23.12,-43.50],[-22.78,-43.02]]});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(LM);
+ LAYER=L.layerGroup().addTo(LM);
+ const z=()=>$('map').dataset.z=LM.getZoom()<=13?'far':'near';LM.on('zoomend',z);
+ LM.on('click',()=>{if(S.sel||$('sheet').classList.contains('on')){sheet(null);S.sel=null;drawMap()}});
+ LM.setView([-22.9725,-43.2000],13);z();
+ return LM;
 }
-const BASE=drawBase();
 function drawMap(){
- const bw=$('mapbox').clientWidth||360;const sc=VB.w/bw;
- const r=11*sc,fs=11*sc;
- const shown=P.filter(x=>x.id&&S.mf[x.k]);
- const pos=shown.flatMap(x=>(x.loc?x.loc.map(l=>l.ll).filter(inBB):[x.ll]).map(ll=>{const[a,b]=xy(ll);return{x,ox:a,oy:b,px:a,py:b}}));
- const[hx0,hy0]=xy(HOTEL);
- for(let it=0;it<60;it++){let mv=0;for(let i=0;i<pos.length;i++){const A=pos[i];
-  for(let j=i+1;j<pos.length;j++){const B=pos[j];let dx=B.px-A.px,dy=B.py-A.py;let d=Math.hypot(dx,dy);const need=r*2.15;if(d<need){if(d<1e-6){dx=Math.cos(i+j);dy=Math.sin(i+j);d=1}const p=(need-d)/2;A.px-=dx/d*p;A.py-=dy/d*p;B.px+=dx/d*p;B.py+=dy/d*p;mv=1}}
-  let dx=A.px-hx0,dy=A.py-hy0,d=Math.hypot(dx,dy)||1;if(d<r*2.5){A.px+=dx/d*(r*2.5-d);A.py+=dy/d*(r*2.5-d);mv=1}}if(!mv)break}
- let g=BASE;
- g+=pos.filter(p=>Math.hypot(p.px-p.ox,p.py-p.oy)>r*.6).map(p=>`<line x1="${p.ox}" y1="${p.oy}" x2="${p.px}" y2="${p.py}" stroke="${COL[p.x.k]}" stroke-width="${1.2*sc}"/><circle cx="${p.ox}" cy="${p.oy}" r="${2.2*sc}" fill="${COL[p.x.k]}"/>`).join('');
- const[hx,hy]=xy(HOTEL);
- g+=`<g class="pin" data-hotel="1"><circle cx="${hx}" cy="${hy}" r="${r*1.25}" fill="var(--sun)" stroke="#0b2318" stroke-width="${2*sc}"/><text x="${hx}" y="${hy}" style="font-size:${fs*1.3}px;fill:#0b2318">★</text></g>`;
- g+=pos.map(({x,px,py})=>{const on=S.sel===x.id;/* same number on every unit */return `<g class="pin" data-id="${x.id}"><circle cx="${px}" cy="${py}" r="${on?r*1.35:r}" fill="${COL[x.k]}" stroke="${on?'var(--sun)':'#fff'}" stroke-width="${(on?3:1.6)*sc}"/><text x="${px}" y="${py}" style="font-size:${fs}px">${x.id}</text></g>`}).join('');
- $('map').style.setProperty('--s',sc);
- $('map').setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
- $('map').innerHTML=g;
+ if(!lmap())return;LAYER.clearLayers();
+ L.marker(HOTEL,{icon:L.divIcon({className:'lpin',html:'<span class="ht">★</span>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:3000,title:'Our hotel (Novotel Leme)'}).on('click',()=>sheet('hotel')).addTo(LAYER);
+ for(const x of P.filter(x=>x.id&&S.mf[x.k])){const on=S.sel===x.id;
+  for(const ll of(x.loc?x.loc.map(l=>l.ll).filter(inBB):[x.ll]))
+   L.marker(ll,{icon:L.divIcon({className:'lpin',html:`<span class="${on?'on':''}" style="background:${COL[x.k]}">${x.id}</span>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:on?4000:0,title:`${x.id}. ${x.n}`}).on('click',()=>{S.sel=x.id;drawMap();sheet(x)}).addTo(LAYER)}
+ if(ME)ME.addTo(LAYER);
 }
-function fit(){const box=$('mapbox').getBoundingClientRect();const ar=box.width/box.height;return ar}
-function setView(cx,cy,w){const ar=fit();const h=w/ar;VB={x:cx-w/2,y:cy-h/2,w,h};drawMap()}
-function zoneView(z){if(!z){const ar=fit();const w=Math.max(W,H*ar);setView(W/2,H/2,w)}else{const[x,y]=xy([z[0],z[1]]);setView(x,y,W*z[2])}}
+function zoneView(z){if(!lmap())return;if(!z){const pts=[HOTEL,...P.filter(x=>x.id&&S.mf[x.k]).flatMap(x=>x.loc?x.loc.map(l=>l.ll).filter(inBB):[x.ll])];LM.fitBounds(pts,{padding:[24,24]})}else if(z.length===4)LM.fitBounds([[z[0],z[1]],[z[2],z[3]]],{padding:[6,6]});else LM.setView([z[0],z[1]],z[2])}
+function locate(){
+ if(!navigator.geolocation){alert('Location is not available on this device.');return}
+ $('zme').classList.add('busy');
+ navigator.geolocation.getCurrentPosition(p=>{$('zme').classList.remove('busy');const ll=[p.coords.latitude,p.coords.longitude];
+  ME=L.circleMarker(ll,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1});drawMap();LM.setView(ll,Math.max(LM.getZoom(),15))},
+  ()=>{$('zme').classList.remove('busy');alert('Could not get your location. Check that location is allowed for this site.')},{enableHighAccuracy:true,timeout:10000});
+}
 function sheet(x){
  const s=$('sheet');
  if(!x){s.classList.remove('on');return}
@@ -506,7 +502,7 @@ function renderMap(){
  $('areas').innerHTML=ZONES.map((z,i)=>`<button class="chip" data-zone="${i}">${z[0]}</button>`).join('');
  const shown=P.filter(x=>x.id&&S.mf[x.k]);
  $('mlist').innerHTML=shown.map(row).join('');
- drawMap();
+ drawMap();LM&&LM.invalidateSize();
 }
 
 /* ---------- Ilha Grande trails ---------- */
@@ -603,27 +599,16 @@ document.addEventListener('click',e=>{
  if(d.zone!==undefined){zoneView(ZONES[+d.zone][1]);return}
  if(d.hotel){sheet('hotel');return}
  if(d.id){const x=P.find(p=>p.id==d.id);S.sel=x.id;drawMap();sheet(x);return}
- if(d.show){const x=P.find(p=>p.id==d.show);S.tab='map';S.city='rio';S.mf[x.k]=1;S.sel=x.id;render();const[px,py]=xy(x.loc?(x.loc.find(l=>inBB(l.ll))||x).ll:x.ll);setView(px,py,W*.2);sheet(x);scrollTo(0,0);return}
+ if(d.show){const x=P.find(p=>p.id==d.show);S.tab='map';S.city='rio';S.mf[x.k]=1;S.sel=x.id;render();LM&&LM.setView(x.loc?(x.loc.find(l=>inBB(l.ll))||x).ll:x.ll,16);sheet(x);scrollTo(0,0);return}
  if(d.details){const x=P.find(p=>p.id==d.details);S.tab=x.k==='shop'||x.k==='well'?'more':x.k;if(S.tab==='more')S.more=x.k;S.sub='';S.tier='';S.pick=false;S.open[x.n]=1;render();const el=document.querySelector(`.it[data-n="${CSS.escape(x.n)}"]`);el&&el.scrollIntoView({block:'center'});return}
  if(t.classList.contains('x')){sheet(null);S.sel=null;drawMap();return}
  const it=t.closest('.it');
  if(it&&t.parentElement===it){const k=it.dataset.n;S.open[k]=!S.open[k];it.classList.toggle('open');t.setAttribute('aria-expanded',!!S.open[k]);return}
 });
 $('q').addEventListener('input',e=>{S.q=e.target.value.trim();renderList(S.tab==='more'?S.more:S.tab)});
-$('zin').addEventListener('click',()=>setView(VB.x+VB.w/2,VB.y+VB.h/2,Math.max(W*.12,VB.w/1.5)));
-$('zout').addEventListener('click',()=>setView(VB.x+VB.w/2,VB.y+VB.h/2,Math.min(W*1.6,VB.w*1.5)));
-{const svg=$('map');const ptr=new Map();let last=null,dist0=null,moved=0;
- const toSvg=(dx,dy)=>{const r=svg.getBoundingClientRect();const s=Math.max(VB.w/r.width,VB.h/r.height);return[dx*s,dy*s]};
- svg.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,e);moved=0;if(ptr.size===1)last=[e.clientX,e.clientY]});
- svg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,e);
-  if(ptr.size===2){const[a,b]=[...ptr.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(dist0){const f=dist0/d;setView(VB.x+VB.w/2,VB.y+VB.h/2,Math.min(W*1.6,Math.max(W*.12,VB.w*f)))}dist0=d;moved=9;return}
-  if(!last)return;const[dx,dy]=toSvg(e.clientX-last[0],e.clientY-last[1]);moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){svg.setPointerCapture(e.pointerId);VB.x-=dx;VB.y-=dy;drawMap()}last=[e.clientX,e.clientY]});
- const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)dist0=null;if(!ptr.size)last=null};
- svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
- svg.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault()}},true);
- svg.addEventListener('wheel',e=>{e.preventDefault();setView(VB.x+VB.w/2,VB.y+VB.h/2,Math.min(W*1.6,Math.max(W*.12,VB.w*(e.deltaY>0?1.15:.87))))},{passive:false});
-}
-addEventListener('resize',()=>{if(S.tab==='map'&&S.city==='rio')setView(VB.x+VB.w/2,VB.y+VB.h/2,VB.w)});
+$('zin').addEventListener('click',()=>LM&&LM.zoomIn());
+$('zout').addEventListener('click',()=>LM&&LM.zoomOut());
+$('zme').addEventListener('click',()=>LM&&locate());
 render();
 }
 </script>

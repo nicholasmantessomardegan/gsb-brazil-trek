@@ -27,12 +27,13 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
 - **Topo:** seletor Rio / Ilha Grande e legenda de preço sempre visível: $ <US$20, $$ 20–40, $$$ 40–70, $$$$ 70+, por pessoa.
 - **Filtros:** Leaders' picks, tipo (subcategoria), faixa de preço e busca.
 - **Listas:** linhas compactas que expandem ao tocar. Cada uma tem descrição, Google rating, reserva, horário, dica, botão "Open in Google Maps" e "Show on our map".
-- **Mapa:** SVG desenhado à mão da Zona Sul.
-  - Coordenadas lat/lng reais projetadas no desenho; pins numerados com os mesmos números das listas; ★ = hotel.
-  - Pins próximos são afastados automaticamente, com uma linha até o ponto real.
-  - Funciona arrastar, zoom e botões de bairro.
-  - Não usa tiles porque o ambiente original (artifact do Claude) bloqueava imagens remotas.
-  - **Na Vercel isso não é mais limitação**: dá para trocar por Leaflet + OpenStreetMap ou MapLibre, se quiser um mapa real.
+- **Mapa do Rio (desde 19/dez/2026):** mapa real com Leaflet 1.9.4 (arquivos locais em `vendor/leaflet/`) e tiles do OpenStreetMap, com atribuição obrigatória.
+  - CARTO passou a exigir API key, por isso não é usado.
+  - No modo escuro, os tiles recebem um filtro CSS de inversão.
+  - Pins numerados são divIcons coloridos por categoria. Lojas com várias unidades têm um pin por unidade, todos com o mesmo número.
+  - Tem botões +/−, ◎ (localização do celular; só funciona em https) e atalhos de bairro (`ZONES`: [lat,lng,zoom] ou [s,w,n,e] para enquadrar).
+  - A numeração ainda usa a caixa `BB`: lugares fora dela, sem `ll`, não têm pin.
+  - Para testar localmente: preview "site" em ../.claude/launch.json (servidor Node simples na porta 5173). Abrir o index.html direto do disco não carrega o Leaflet no painel.
 - **Dados:** todos no array `P` dentro do `<script>`.
   - Campos: `c` (rio|ig), `k` (eat|drink|do|shop|well), `t` tipo, `n` nome, `a` área, `st` estilo (À la carte / All-you-can-eat (rodízio)), `h` hook, `d` descrição, `r`/`rv` rating/reviews, `p` [min,max] em R$, `est` (preço estimado), `pn` nota de preço, `rs` reserva, `hr` horário, `cost`/`dur`/`bk` (atividades), `tip`, `pk` (leader's pick), `ll` [lat,lng], `q` (query do Google Maps).
   - A faixa $–$$$$ é calculada pelo preço médio em US$, com `FX = 5.75`.
