@@ -23,7 +23,7 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
 - `README.md`: descrição curta.
 
 ## Como o app funciona (index.html)
-- **Abas inferiores:** Home · Eat · Bars · Do · Map · More (Shopping, Wellness, Food & info).
+- **Abas inferiores:** Home · Eat · Bars · Do · Map · More. More abre um menu de 4 cards (Brazil tips, Food must-tries, Brazilian brands, Wellness & beauty), cada um com botão de voltar e igual nas duas cidades. Brands e Wellness são só do Rio.
 - **Topo:** seletor Rio / Ilha Grande e legenda de preço sempre visível: $ <US$20, $$ 20–40, $$$ 40–70, $$$$ 70+, por pessoa.
 - **Filtros:** Leaders' picks, tipo (subcategoria), faixa de preço e busca.
 - **Listas:** linhas compactas que expandem ao tocar. Cada uma tem descrição, Google rating, reserva, horário, dica, botão "Open in Google Maps" e "Show on our map".
@@ -53,13 +53,6 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
 - Preços e ratings checados em 18/dez/2026; US$ com R$5,75.
 
 ## Pendências conhecidas
-- **Fotos:** hoje a arte é SVG original. Fotos livres já selecionadas no Wikimedia Commons, que agora podem ser baixadas e usadas com crédito:
-  - Botafogo/Corcovado visto do Pão de Açúcar (CC0, Wilfredor).
-  - Ipanema/Leblon visto do Dois Irmãos (CC0, Wilfredor).
-  - Pôr do sol no Arpoador (CC BY-SA 4.0, NMaia).
-  - Escadaria Selarón (CC BY-SA 4.0, Donatas Dabravolskas).
-  - Praia de Lopes Mendes (CC BY-SA 3.0).
-  - Vila do Abraão (CC BY 2.0, Dave Lonsdale).
 - **Preços em Ilha Grande:** a maioria não foi confirmada online e está sinalizada no app.
 - **Fornilha:** no Google Maps resolve para um pin chamado "Pizza house". Confirmar no local.
 - **Maguje e Vista Bar:** sem preço publicado.
@@ -76,3 +69,16 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
 - Dados em `TRAILS` (T1–T16): distância e tempo SÓ DE IDA, do Guia Melhores Destinos (checado 18/dez/2026). Nível: fácil/médio/difícil; T13 (Papagaio) "perigosa" → Hard + guia.
 - Mapa é um esboço SVG próprio (`IGP` = lugares, `IGOUT` = contorno), não para navegação. Não usar a imagem do Instagram @ilhagrandeacontece (direitos dela).
 - Nicholas's pick: Abraão → Lopes Mendes (T10 + T11).
+
+## Rodada de feedback dos amigos (19/dez/2026)
+- **Numeração:** automática, na ordem em que aparece na tela (Eat → Bars → Do → Brands → Wellness, agrupado por tipo). Não fixar números à mão: o mapa usa os mesmos.
+- **Vários endereços:** campo `loc:[{a,ad,ll,r,rv,q}]` = um card só, seção "Locations" com link do Maps por unidade, e o mesmo número em todos os pins.
+- **Segundo tipo:** `t2` (ex.: Museu do Amanhã também aparece em Rainy day).
+- **Aviso forte:** `warn` (usado no Uber Moto).
+- **Fotos:** `img:'nome'` → `img/nome.jpg` (720px, Wikimedia Commons). O crédito fica em `PH` (autor, licença, página), mostrado no card aberto. Atividades sem foto: Uber Moto, Shopping Leblon, Cachoeira da Feiticeira.
+- **Estrelas do Google:** valores fixos (checados 18/dez) na linha fechada do card. Google ao vivo exigiria API key e cobrança.
+- **Dados ainda faltando:**
+  - Endereço do Balada Mix Ipanema.
+  - Ratings das novas unidades: Gurumê Leblon, Jappa Copacabana, Tapí Leblon, Balada Mix Copacabana/Ipanema, A&F Rio Design.
+  - Horário do A&F no shopping.
+  - Pins aproximados: Bodytech 446, Jappa 920, Tapí 470.
