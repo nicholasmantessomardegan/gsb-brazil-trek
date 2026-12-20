@@ -74,7 +74,7 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
 ## Rodada de feedback dos amigos (19/dez/2026)
 - **Numeração:** automática, na ordem em que aparece na tela (Eat → Bars → Do → Brands → Wellness, agrupado por tipo). Não fixar números à mão: o mapa usa os mesmos.
 - **Vários endereços:** campo `loc:[{a,ad,ll,r,rv,q}]` = um card só, seção "Locations" com link do Maps por unidade, e o mesmo número em todos os pins.
-- **Segundo tipo:** `t2` (ex.: Museu do Amanhã também aparece em Rainy day).
+- **Segundo tipo:** `t2` (o código aceita; hoje nenhum lugar usa. O filtro Rainy day e o Shopping Leblon saíram em 20/dez).
 - **Aviso forte:** `warn` (usado no Uber Moto).
 - **Fotos:** `img:'nome'` → `img/nome.jpg` (720px, Wikimedia Commons). O crédito fica em `PH` (autor, licença, página), mostrado no card aberto. 11 fotos foram enviadas pelos líderes em 19/dez e aparecem sem crédito (gavea, doisirmaos, mureta, joatinga, lagoa, bike, futevolei, heli, ubermoto, jardim, shopleblon). Em 19/dez também chegaram fotos para pedrabonita, lopes, feiticeira e papagaio. Lagoa virou Nicholas's pick; as trilhas de IG passaram a se chamar "Trail to Lopes Mendes Beach" e "Trail Aqueduto & Poção".
 - **Estrelas do Google:** valores fixos (checados 18/dez) na linha fechada do card. Google ao vivo exigiria API key e cobrança.
