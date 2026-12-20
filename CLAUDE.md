@@ -78,9 +78,6 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
 - **Aviso forte:** `warn` (usado no Uber Moto).
 - **Fotos:** `img:'nome'` → `img/nome.jpg` (720px, Wikimedia Commons). O crédito fica em `PH` (autor, licença, página), mostrado no card aberto. 11 fotos foram enviadas pelos líderes em 19/dez e aparecem sem crédito (gavea, doisirmaos, mureta, joatinga, lagoa, bike, futevolei, heli, ubermoto, jardim, shopleblon). Em 19/dez também chegaram fotos para pedrabonita, lopes, feiticeira e papagaio. Lagoa virou Nicholas's pick; as trilhas de IG passaram a se chamar "Trail to Lopes Mendes Beach" e "Trail Aqueduto & Poção".
 - **Estrelas do Google:** valores fixos (checados 18/dez) na linha fechada do card. Google ao vivo exigiria API key e cobrança.
-- **Dados ainda faltando:**
-  - Ratings das novas unidades: Gurumê Leblon, Jappa Copacabana, Tapí Leblon, Balada Mix Copacabana, A&F Rio Design.
-  - Horário do A&F no shopping.
-  - Pins aproximados: Jappa 920, Tapí 470.
+- **Dados ainda faltando:** preços "not confirmed" (Maguje, Vista Bar, 111 Music Bar e 5 lugares de IG); Fornilha sem nota (no Maps aparece como "Pizza house"). Em 20/dez entraram as notas e os pins exatos de Gurumê Leblon, Jappa Copacabana, Tapí Leblon, Balada Mix Copacabana e das duas Smart Fit. O A&F do Rio Design Leblon fechou (Google: permanently closed), e o card passou para a unidade de Ipanema (R. Garcia d'Ávila 134).
 - **Bodytech:** Copacabana 446 e 1144, confirmados no Google Maps em 19/dez. O Balada Mix Ipanema saiu porque não deu para confirmar.
-- **Instagram:** campo `ig:'usuario'` (sem @). Mostra o logo do Instagram na linha do card fechado e um botão "Instagram" ao abrir. Também aceita um link completo (o Mee usa a página "popular", não um perfil). Todos os restaurantes do Rio têm. Bares: todos menos Baixo Gávea. Passeios do Rio: 15 com reel; falta só o Shopping Leblon.
+- **Instagram:** campo `ig:'usuario'` (sem @). Mostra o logo do Instagram na linha do card fechado e um botão "Instagram" ao abrir. Também aceita um link completo (o Mee usa a página "popular", não um perfil). Todos os restaurantes do Rio têm. Bares: todos menos Baixo Gávea. Passeios do Rio: todos com reel.
