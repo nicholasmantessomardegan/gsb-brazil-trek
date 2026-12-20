@@ -46,7 +46,7 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
 ## Regras de conteúdo (definidas pelos líderes)
 - Usar apenas os lugares escolhidos pelos líderes. Não inventar lugares, preços ou horários; o que não foi confirmado fica sinalizado.
 - Picks:
-  - Nicholas: Malta, Mee, Bar da Urca, Pedra Bonita.
+  - Nicholas: Malta, Mee, Pedra Bonita, Lagoa, Lopes Mendes (Bar da Urca saiu em 20/dez a pedido dele).
   - Rodrigo: Pedra Bonita, Arpoador, Gurumê.
   - Dani: Gurumê, Sushi Leblon, Belmonte, Dois Irmãos, Bike Itaú, Joatinga, Zillê.
 - Mee é $$$$ (cerca de US$150 por pessoa com bebidas).
