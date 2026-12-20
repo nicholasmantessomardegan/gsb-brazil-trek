@@ -447,7 +447,7 @@ function renderList(k){
  const L=base.filter(x=>(!S.sub||x.t===S.sub||x.t2===S.sub)&&(!S.tier||x.tier===S.tier)&&(!S.pick||x.pk)&&(!q||[x.n,x.h,x.d,x.t,x.t2,x.a,x.st,x.pk].join(' ').toLowerCase().includes(q)));
  const where=RIOONLY[k]||S.city==='rio'?'in Rio':'on Ilha Grande';
  let h=(S.tab==='more'?BACK:'')+`<div class="vh"><h2>${TITLE[k]}</h2><span class="n">${L.length} ${where}</span></div>`;
- if(k==='drink'&&S.city==='rio')h+='<div class="note">Heads-up: the best botecos are packed, loud and mostly standing-room — the crowd on the sidewalk is the point. Get a cold beer and enjoy!</div>';
+ if(k==='drink'&&S.city==='rio')h+='<div class="note"><b>What\'s a boteco?</b> Rio\'s classic neighborhood bar: simple and informal, with plastic tables, ice-cold beer in small glasses and snacks like pastéis and bolinhos to share. When the tables fill up, people just stand on the sidewalk with a drink, and that crowd spilling into the street is the whole point. No dress code, and usually no reservations. Get a cold beer and enjoy!</div>';
  if(k==='do'&&S.city==='ig')h+='<div class="note">Want to explore? Ilha Grande has 16 signposted trails (T1–T16), from easy beach walks to full-day treks. <button class="lnk" data-tab="map">See the trail map →</button></div>';
  if(k==='shop')h+='<div class="note">All of these are in Rio. Ilha Grande has no Brazilian brand stores, so shop before you head to the island.</div>';
  if(k==='well'&&S.city==='ig')h+='<div class="note">These are all in Rio.</div>';
