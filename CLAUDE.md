@@ -68,7 +68,7 @@ Publicar como site estático na **Vercel** com uma URL pública e limpa (ex.: `g
 
 ## Trilhas de Ilha Grande (aba Map, cidade Ilha Grande)
 - Dados em `TRAILS` (T1–T16): distância e tempo SÓ DE IDA, do Guia Melhores Destinos (checado 18/dez/2026). Nível: fácil/médio/difícil; T13 (Papagaio) "perigosa" → Hard + guia.
-- Mapa é um esboço SVG próprio (`IGP` = lugares, `IGOUT` = contorno), não para navegação. Não usar a imagem do Instagram @ilhagrandeacontece (direitos dela).
+- Mapa real (desde 22/dez/2026): Leaflet + OpenStreetMap, com o traçado das trilhas em `trails.js` (T1–T16 e `FALLS` = desvio para a cachoeira e a praia da Feiticeira), extraído do OpenStreetMap (ODbL, atribuição obrigatória no mapa). Código: `igmap()`, `igView()`, `tsheet()`; rótulos em `IGPT`, atalhos em `IGVIEW`. Campo `tr` num card de IG mostra o botão "Show on trail map". Distâncias e tempos do card continuam os oficiais; o T14 pela estrada mede ~9 km no OSM (oficial: 7 km). Não usar a imagem do Instagram @ilhagrandeacontece (direitos dela).
 - Nicholas's pick: Abraão → Lopes Mendes (T10 + T11).
 
 ## Rodada de feedback dos amigos (19/dez/2026)
